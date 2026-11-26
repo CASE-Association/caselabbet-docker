@@ -1,0 +1,53 @@
+---
+import Base from "@comp/base.astro";
+import TextColumn from "@comp/textcolumn.astro";
+import Centered from "@comp/centered.astro";
+import Title from "@comp/title.astro";
+import PaddedColumn from "@comp/paddedcolumn.astro";
+import Card from "@comp/card.astro";
+import PageTitle from "/src/components/pagetitle.astro";
+
+import CardDisplay from "/src/components/projectcarddisplay.astro"
+import ProjectsCard from "../components/projects.astro";
+import projectsData from "/src/data/projects.json";
+---
+
+<Base title="Projects">
+    <PageTitle imageurl="photos/mainPic.png" title="Projects">
+            <TextColumn>
+                <b>Don't know what you wish to do after becoming a member or simply want some inspiration? Check out the projects below and see if you find anything you fancy! If you have a project you wish for us to platform, reach out and we'll credit your work if it's uploaded.</b>
+            </TextColumn>
+    </PageTitle>
+
+    <PaddedColumn>
+    {
+        Object.entries(projectsData).map(([Type, project]) => (
+            <>
+                <Centered><h1 style="font-size: 3em; background-color: #efefef;">{Type}</h1></Centered>
+                <CardDisplay>
+                    {project.map((project) => (
+                        <Card>
+                            <ProjectsCard 
+                                title={project.title} 
+                                description={project.description} 
+                                language={project.language}
+                                estimatedTime={project.estimatedTime} 
+                                difficulty={project.difficulty}
+                                img={project.img}
+                                link={project.link}
+                                credit={project.credit}
+                            />
+                        </Card>
+                    ))}
+                </CardDisplay>
+            </>
+        ))
+    }
+    </PaddedColumn>
+
+</Base>
+
+
+<style>
+
+</style>

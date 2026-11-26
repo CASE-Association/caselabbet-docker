@@ -1,0 +1,28 @@
+{
+    "Soldering":
+    [
+        {
+            "title": "Löd en blomma",
+            "description": "Gör en fin blomma och lär dig löda med detta mindre projekt! ",
+            "language": "Swedish",
+            "estimatedTime": "60 - 90 min",
+            "difficulty": "No prior knowledge needed",
+            "img": "Projectblomma.png",
+            "link": "https://github.com/CASE-Association/projects-for-members/blob/main/soldering/L%C3%B6da%20blomma.pdf",
+            "credit": "Alvalina Svedhem"
+        }
+    ],
+    "ECAD":
+    [
+        {
+            "title": "Graphical design in KiCad",
+            "description": "Instructions for the Christmas event 2026 of how to use KiCad for graphical design of PBC's. Instructions of how to order do not apply after the event. Reference groupbuys on the website.",
+            "language": "English",
+            "estimatedTime": "UNDETERMINED",
+            "difficulty": "No prior knowledge needed",
+            "img": "pcbGraphic.png",
+            "link": "https://github.com/CASE-Association/projects-for-members/blob/main/ECAD/PCB_Graphical_design_in_KiCad.pdf",
+            "credit": "Erik Holmström"
+        }
+    ]
+}

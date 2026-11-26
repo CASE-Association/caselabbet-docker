@@ -1,0 +1,78 @@
+---
+const {title, description, language, estimatedTime, difficulty, img, link, credit} = Astro.props;
+const picturePath = "/src/assets/img/projects/"+img;
+import FillImage from "@comp/fillimage.astro";
+import {Image} from "astro:assets";
+const projectImages = import.meta.glob<{ default: ImageMetadata }>("/src/assets/img/projects/*.{jpeg,jpg,png,gif}");
+if(!projectImages[picturePath]){
+    throw new Error("Project image not found: " + picturePath);
+}
+---
+
+    <div class="split">
+        <div class="textcontent" style="text-align:left">
+            <h1>{title}</h1>
+            <div class="link"><a href={link} target="_blank">link to instructions</a></div>
+            <div class="desc"><b>Description: {description}</b></div>
+            <div class="langNtime"><b>Instructions are in {language} and should take roughly {estimatedTime}</b></div>
+            <div class="difficulty"><b>{difficulty}</b></div>
+            <div class="credit">Credit: <b>{credit}</b></div>
+
+        </div>
+        <div class="imagecontent">
+            <Image src={projectImages[picturePath]()} alt="" class="picture"></Image>
+        </div>
+    </div>
+
+
+<style>
+    .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+
+    .textcontent {
+        padding: 2em;
+    }
+
+    .imagecontent {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2em;
+    }
+
+    /* Stack on mobile */
+    @media (max-width: 768px) {
+        .split {
+            grid-template-columns: 1fr;
+            min-height: auto;
+        }
+    }
+
+    .desc {
+        margin-top: 5px;
+        font-size: 1.2em;
+        color: #101010;
+    }
+
+    .credit {
+        color: var(--case-red);
+    }
+
+    .picture {
+        object-fit: cover;
+        object-position: 100% 10%;
+        width: 100%;
+        max-width: 600px;
+        aspect-ratio: 1;
+        height: auto;
+    }
+
+    h2 {
+        margin-top: 0;
+        margin-bottom: 0;
+        font-size: 1.2em;
+    }
+</style>
