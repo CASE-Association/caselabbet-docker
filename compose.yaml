@@ -100,7 +100,7 @@ services:
       - TS_AUTHKEY=${TAILSCALE_AUTHKEY}
       - TS_STATE_DIR=/var/lib/tailscale
     volumes:
-      - ./tailscale-state:/var/lib/tailscale
+      - tailscale-state:/var/lib/tailscale
     cap_add:
       - net_admin
       - net_raw
@@ -123,6 +123,7 @@ volumes:
   caddy_data:
   caddy_config:
   inventory:
+  tailscale-state:
 
 networks:
   traefik_proxy:
