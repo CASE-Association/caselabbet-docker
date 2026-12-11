@@ -1,4 +1,3 @@
-<!-- A padded div. Used to for instance to create space between a container and the inner text -->
 ---
 const {padding="20px", sideonly=false} = Astro.props;
 
@@ -6,9 +5,9 @@ const top = sideonly?"padding-top:0px;":"";
 const bottom = sideonly?"padding-bottom:0px;":"";
 
 ---
+<!-- A padded div. Used to for instance to create space between a container and the inner text -->
 
-
-<div class="padded-column" style={"padding:" + padding + ";" + top + bottom}}>
+<div class="padded-column" style={"padding:" + padding + ";" + top + bottom}>
     <slot/>
 </div>
 
